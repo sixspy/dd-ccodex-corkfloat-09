@@ -1,16 +1,12 @@
-"""成品垛位入垛。"""
+"""成品垛位入垛（经双戳入库门岗）。"""
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timezone
 from typing import Any
 
-from backend.policy import audit, require_stack_entry
+from backend import finish_gate_flow
+from backend.policy import audit
 from backend.rules import RuleError
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def list_stacks(conn: sqlite3.Connection) -> list[dict[str, Any]]:
@@ -27,30 +23,16 @@ def place_stack(
     grain_total: int,
     operator: str,
 ) -> dict[str, Any]:
-    require_stack_entry(conn, blank_id)
-    steam = conn.execute("SELECT * FROM steam_batches WHERE id=?", (steam_batch_id,)).fetchone()
-    if not steam or not steam["closed"]:
-        raise RuleError("消毒批次未结批")
-    if int(steam["blank_id"]) != blank_id:
-        raise RuleError("消毒批次与冲坯不一致")
-    blank = conn.execute("SELECT * FROM cork_blanks WHERE id=?", (blank_id,)).fetchone()
-    if grain_total > int(blank["grain_count"]):
-        raise RuleError("入垛粒数超过冲坯登记粒数")
-    dup = conn.execute("SELECT id FROM finish_stacks WHERE stack_code=?", (stack_code,)).fetchone()
-    if dup:
-        raise RuleError("垛号重复")
-    conn.execute(
-        """
-        INSERT INTO finish_stacks(stack_code, blank_id, steam_batch_id, bay_code,
-          grain_total, grain_remain, status, created_at)
-        VALUES(?,?,?,?,?,?, '在垛', ?)
-        """,
-        (stack_code, blank_id, steam_batch_id, bay_code, grain_total, grain_total, _now()),
+    """入成品唯一入口：必须双戳齐套，否则整体拒绝（甲路径）。"""
+    return finish_gate_flow.admit_direct(
+        conn,
+        stack_code=stack_code,
+        blank_id=blank_id,
+        steam_batch_id=steam_batch_id,
+        bay_code=bay_code,
+        grain_total=grain_total,
+        operator=operator,
     )
-    conn.execute("UPDATE cork_blanks SET status='在垛' WHERE id=?", (blank_id,))
-    conn.commit()
-    audit(conn, operator, "stack_place", stack_code, bay_code)
-    return dict(conn.execute("SELECT * FROM finish_stacks WHERE stack_code=?", (stack_code,)).fetchone())
 
 
 def adjust_stack_note(conn: sqlite3.Connection, stack_id: int, bay_code: str, operator: str) -> dict[str, Any]:

@@ -15,6 +15,7 @@ from backend import (
     blank_flow,
     cork_ref,
     density_stub,
+    finish_gate_flow,
     float_seal_flow,
     identity,
     mutex,
@@ -22,6 +23,7 @@ from backend import (
     reports_svc,
     ship_flow,
     stack_flow,
+    stamp_flow,
     steam_flow,
     store,
 )
@@ -379,6 +381,121 @@ def api_stack_place(
 def api_list_stacks(authorization: str | None = Header(None), x_token: str | None = Header(None)):
     _user(authorization, x_token)
     return {"ok": True, "items": stack_flow.list_stacks(conn())}
+
+
+# ---------------------------------------------------------------- 双戳门岗（corkfloat-09）
+class GateDirect(BaseModel):
+    stack_code: str
+    blank_id: int
+    steam_batch_id: int
+    bay_code: str
+    grain_total: int
+
+
+@app.post("/api/finish/direct")
+def api_finish_direct(
+    body: GateDirect,
+    authorization: str | None = Header(None),
+    x_token: str | None = Header(None),
+):
+    """甲：双戳齐套校验与入成品登记同事务；缺任一戳整体失败。"""
+    u = _user(authorization, x_token, write=True)
+    item = finish_gate_flow.admit_direct(
+        conn(),
+        stack_code=body.stack_code,
+        blank_id=body.blank_id,
+        steam_batch_id=body.steam_batch_id,
+        bay_code=body.bay_code,
+        grain_total=body.grain_total,
+        operator=u["username"],
+    )
+    return {"ok": True, "item": item}
+
+
+class GateRequest(BaseModel):
+    stack_code: str
+    blank_id: int
+    steam_batch_id: int
+    bay_code: str
+    grain_total: int
+
+
+@app.post("/api/finish/requests")
+def api_finish_request(
+    body: GateRequest,
+    authorization: str | None = Header(None),
+    x_token: str | None = Header(None),
+):
+    """乙：入成品申请进待双戳匣；齐套前不产生在库行。"""
+    u = _user(authorization, x_token, write=True)
+    item = finish_gate_flow.request_entry(
+        conn(),
+        stack_code=body.stack_code,
+        blank_id=body.blank_id,
+        steam_batch_id=body.steam_batch_id,
+        bay_code=body.bay_code,
+        grain_total=body.grain_total,
+        operator=u["username"],
+    )
+    return {"ok": True, "item": item}
+
+
+@app.get("/api/finish/requests")
+def api_finish_requests(authorization: str | None = Header(None), x_token: str | None = Header(None)):
+    _user(authorization, x_token)
+    return {"ok": True, "items": stamp_flow.list_pending(conn())}
+
+
+@app.post("/api/finish/requests/{pending_id}/publish")
+def api_finish_publish(
+    pending_id: int,
+    authorization: str | None = Header(None),
+    x_token: str | None = Header(None),
+):
+    """乙：齐套后原子入库；未齐套保持待双戳匣。"""
+    u = _user(authorization, x_token, write=True)
+    item = finish_gate_flow.publish_pending(conn(), pending_id, u["username"])
+    return {"ok": True, "item": item}
+
+
+@app.post("/api/finish/requests/{pending_id}/reject")
+def api_finish_reject(
+    pending_id: int,
+    authorization: str | None = Header(None),
+    x_token: str | None = Header(None),
+    reason: str = "",
+):
+    u = _user(authorization, x_token, write=True)
+    item = finish_gate_flow.reject_pending(conn(), pending_id, u["username"], reason)
+    return {"ok": True, "item": item}
+
+
+@app.get("/api/stamps")
+def api_stamps(
+    authorization: str | None = Header(None),
+    x_token: str | None = Header(None),
+    blank_id: int | None = None,
+):
+    _user(authorization, x_token)
+    return {"ok": True, "items": stamp_flow.list_stamps(conn(), blank_id)}
+
+
+@app.get("/api/stamps/overview")
+def api_stamps_overview(authorization: str | None = Header(None), x_token: str | None = Header(None)):
+    _user(authorization, x_token)
+    return {"ok": True, "items": stamp_flow.stamp_overview(conn())}
+
+
+@app.get("/api/finish/state")
+def api_finish_state(
+    blank_id: int,
+    authorization: str | None = Header(None),
+    x_token: str | None = Header(None),
+    steam_batch_id: int | None = None,
+):
+    _user(authorization, x_token)
+    state = stamp_flow.dual_stamp_state(conn(), blank_id, steam_batch_id)
+    return {"ok": True, "data": state}
 
 
 class ShipBody(BaseModel):

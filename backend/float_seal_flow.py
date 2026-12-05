@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from backend.policy import audit, sync_blank_float_flag
+from backend import stamp_flow
 from backend.rules import RuleError, assert_blank_exists, density_band_ok, float_window_for_grade
 
 
@@ -109,6 +110,7 @@ def finalize_seal(conn: sqlite3.Connection, seal_id: int, operator: str) -> dict
     conn.execute("UPDATE cork_blanks SET status='已封存', float_sealed=1 WHERE id=?", (row["blank_id"],))
     conn.commit()
     sync_blank_float_flag(conn, int(row["blank_id"]))
+    stamp_flow.record_dual_stamps_for_blank(conn, int(row["blank_id"]), operator)
     audit(conn, operator, "float_seal_final", row["seal_code"], row["density_grade"])
     return dict(conn.execute("SELECT * FROM float_seals WHERE id=?", (seal_id,)).fetchone())
 

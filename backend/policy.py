@@ -85,6 +85,10 @@ def require_ship_from_stack(conn: sqlite3.Connection, stack_id: int, grains: int
     assert_steam_closed(steam)
     aperture = latest_aperture_formal(conn, blank_id)
     assert_aperture_promoted(aperture)
+    # corkfloat-09：在垛行须来自双戳齐套物化；源表任一戳被撤回即禁止出库。
+    from backend import stamp_flow
+
+    stamp_flow.assert_dual_stamp(conn, blank_id, int(stack_d["steam_batch_id"]))
 
 
 def sync_blank_float_flag(conn: sqlite3.Connection, blank_id: int) -> None:

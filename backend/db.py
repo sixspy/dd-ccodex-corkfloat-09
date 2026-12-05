@@ -156,6 +156,31 @@ CREATE TABLE IF NOT EXISTS flow_locks (
   since TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS stamp_ledger (
+  id INTEGER PRIMARY KEY,
+  stamp_code TEXT NOT NULL UNIQUE,
+  blank_id INTEGER NOT NULL REFERENCES cork_blanks(id),
+  stamp_type TEXT NOT NULL,
+  source_ref TEXT NOT NULL,
+  issued_at TEXT NOT NULL,
+  operator TEXT DEFAULT '',
+  note TEXT DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS finish_gate_pending (
+  id INTEGER PRIMARY KEY,
+  stack_code TEXT NOT NULL UNIQUE,
+  blank_id INTEGER NOT NULL REFERENCES cork_blanks(id),
+  steam_batch_id INTEGER NOT NULL REFERENCES steam_batches(id),
+  bay_code TEXT NOT NULL,
+  grain_total INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT '待双戳',
+  missing TEXT DEFAULT '',
+  requested_at TEXT NOT NULL,
+  admitted_at TEXT DEFAULT '',
+  operator TEXT DEFAULT ''
+);
+
 CREATE TABLE IF NOT EXISTS policy_audit (
   id INTEGER PRIMARY KEY,
   actor TEXT NOT NULL,
@@ -171,6 +196,8 @@ CREATE INDEX IF NOT EXISTS idx_aperture_blank ON aperture_picks(blank_id, mode);
 CREATE INDEX IF NOT EXISTS idx_steam_blank ON steam_batches(blank_id, closed);
 CREATE INDEX IF NOT EXISTS idx_stacks_blank ON finish_stacks(blank_id);
 CREATE INDEX IF NOT EXISTS idx_ship_stack ON ship_orders(stack_id);
+CREATE INDEX IF NOT EXISTS idx_stamps_blank ON stamp_ledger(blank_id, stamp_type);
+CREATE INDEX IF NOT EXISTS idx_gate_status ON finish_gate_pending(status);
 """
 
 

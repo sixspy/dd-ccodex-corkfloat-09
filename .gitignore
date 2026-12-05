@@ -1,5 +1,13 @@
-__pycache__/
+﻿__pycache__/
 .pytest_cache/
 .venv/
 data/*.db
 *.pyc
+venv/
+**/__pycache__/
+data/test_*.db
+*.db
+**/*.db
+**/*.bak
+logs/
+evidence/

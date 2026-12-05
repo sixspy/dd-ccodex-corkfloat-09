@@ -70,6 +70,8 @@ createApp({
       <h1>浮选分选</h1>
       <p class="sub">{{user.display_name}} · {{user.role}}</p>
       <button class="nav-btn" :class="{active: tab==='dash'}" @click="setTab('dash')">总览</button>
+      <button class="nav-btn" :class="{active: tab==='stamp'}" @click="setTab('stamp')">双戳页</button>
+      <button class="nav-btn" :class="{active: tab==='finish'}" @click="setTab('finish')">成品入库</button>
       <button class="nav-btn" :class="{active: tab==='blank'}" @click="setTab('blank')">冲坯登记</button>
       <button class="nav-btn" :class="{active: tab==='float'}" @click="setTab('float')">浮选封存</button>
       <button class="nav-btn" :class="{active: tab==='aperture'}" @click="setTab('aperture')">孔径检选</button>
@@ -89,6 +91,8 @@ createApp({
         <p style="margin-top:.8rem;font-size:.88rem;line-height:1.55;color:#3d4f45">{{dash.blurb}}</p>
         <p style="margin-top:.5rem;font-size:.85rem;color:#5a6b60">主链：冲坯 → 浮选封存 → 孔径检选 → 蒸煮消毒 → 成品垛位 → 出库扣粒</p>
       </div>
+      <ViewStampPage v-if="tab==='stamp'" :can-write="canWrite" />
+      <ViewFinishInPage v-if="tab==='finish'" :can-write="canWrite" />
       <ViewBlankDesk v-if="tab==='blank'" :can-write="canWrite" />
       <ViewFloatSeal v-if="tab==='float'" :can-write="canWrite" />
       <ViewApertureDesk v-if="tab==='aperture'" :can-write="canWrite" />
@@ -100,6 +104,8 @@ createApp({
   </div>
   `,
 })
+  .component("ViewStampPage", ViewStampPage)
+  .component("ViewFinishInPage", ViewFinishInPage)
   .component("ViewBlankDesk", ViewBlankDesk)
   .component("ViewFloatSeal", ViewFloatSeal)
   .component("ViewApertureDesk", ViewApertureDesk)

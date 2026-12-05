@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from backend.policy import audit, latest_aperture_formal, require_steam_entry
+from backend import stamp_flow
 from backend.rules import RuleError, assert_aperture_promoted
 
 
@@ -66,6 +67,7 @@ def close_steam_batch(conn: sqlite3.Connection, batch_id: int, operator: str, gr
     )
     conn.execute("UPDATE cork_blanks SET status='已消毒' WHERE id=?", (batch["blank_id"],))
     conn.commit()
+    stamp_flow.record_dual_stamps_for_blank(conn, int(batch["blank_id"]), operator)
     audit(conn, operator, "steam_close", batch["batch_code"], grade)
     return dict(conn.execute("SELECT * FROM steam_batches WHERE id=?", (batch_id,)).fetchone())
 

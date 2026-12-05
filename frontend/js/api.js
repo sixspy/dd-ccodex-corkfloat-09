@@ -41,6 +41,21 @@ const CorkApi = {
   steamClose(id) { return this.json(`/api/steam/batches/${id}/close`, { method: 'POST' }); },
   stacks() { return this.json('/api/stacks'); },
   stackPlace(body) { return this.json('/api/stacks', { method: 'POST', body: JSON.stringify(body) }); },
+  finishDirect(body) { return this.json('/api/finish/direct', { method: 'POST', body: JSON.stringify(body) }); },
+  finishRequests() { return this.json('/api/finish/requests'); },
+  finishRequest(body) { return this.json('/api/finish/requests', { method: 'POST', body: JSON.stringify(body) }); },
+  finishPublish(id) { return this.json(`/api/finish/requests/${id}/publish`, { method: 'POST' }); },
+  finishReject(id, reason) { return this.json(`/api/finish/requests/${id}/reject?reason=${encodeURIComponent(reason || '')}`, { method: 'POST' }); },
+  stamps(blankId) {
+    const q = blankId ? `?blank_id=${blankId}` : '';
+    return this.json('/api/stamps' + q);
+  },
+  stampsOverview() { return this.json('/api/stamps/overview'); },
+  finishState(blankId, steamBatchId) {
+    const q = new URLSearchParams({ blank_id: blankId });
+    if (steamBatchId) q.set('steam_batch_id', steamBatchId);
+    return this.json('/api/finish/state?' + q.toString());
+  },
   ship(body) { return this.json('/api/ship/orders', { method: 'POST', body: JSON.stringify(body) }); },
   ships() { return this.json('/api/ship/orders'); },
   stubs() { return Promise.all([this.json('/api/stubs/density'), this.json('/api/stubs/optic')]); },
