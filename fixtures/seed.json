@@ -1,0 +1,137 @@
+{
+  "users": [
+    {"id": 1, "username": "corker", "password": "float-demo", "display_name": "浮选工", "role": "corker"},
+    {"id": 2, "username": "viewer", "password": "float-demo", "display_name": "参观", "role": "viewer"}
+  ],
+  "float_tanks": [
+    {"id": 1, "tank_code": "FT-A1", "medium": "氯化钠浮选液", "target_density": 220.0, "volume_l": 1200, "status": "待机", "note": "轻中档"},
+    {"id": 2, "tank_code": "FT-B2", "medium": "氯化钠浮选液", "target_density": 260.0, "volume_l": 1500, "status": "待机", "note": "中重档"},
+    {"id": 3, "tank_code": "FT-C3", "medium": "贫化液", "target_density": 300.0, "volume_l": 900, "status": "待机", "note": "重档"}
+  ],
+  "cork_blanks": [
+    {
+      "id": 1,
+      "batch_code": "BLK-2408-A",
+      "forest_lot": "阿连特茹北坡-2022",
+      "grain_count": 4800,
+      "nominal_mm": 24.0,
+      "status": "在垛",
+      "float_sealed": 1,
+      "note": "种子全流程",
+      "created_at": "2024-08-02T08:00:00Z",
+      "operator": "corker",
+      "origin_year": 2022
+    },
+    {
+      "id": 2,
+      "batch_code": "BLK-2410-B",
+      "forest_lot": "院系教学林-2023",
+      "grain_count": 2200,
+      "nominal_mm": 18.5,
+      "status": "待浮选",
+      "float_sealed": 0,
+      "note": "未封存供失败测",
+      "created_at": "2024-10-11T09:00:00Z",
+      "operator": "corker",
+      "origin_year": 2023
+    },
+    {
+      "id": 3,
+      "batch_code": "BLK-2411-C",
+      "forest_lot": "混交实验段-2024",
+      "grain_count": 1500,
+      "nominal_mm": 31.0,
+      "status": "已封存",
+      "float_sealed": 1,
+      "note": "待检选",
+      "created_at": "2024-11-05T10:00:00Z",
+      "operator": "corker",
+      "origin_year": 2024
+    }
+  ],
+  "float_runs": [
+    {"id": 1, "run_code": "FR-001", "blank_id": 1, "tank_id": 1, "status": "已封存", "started_at": "2024-08-03T06:00:00Z", "ended_at": "2024-08-03T18:00:00Z"},
+    {"id": 2, "run_code": "FR-003", "blank_id": 3, "tank_id": 2, "status": "已封存", "started_at": "2024-11-06T07:00:00Z", "ended_at": "2024-11-06T20:00:00Z"}
+  ],
+  "float_seals": [
+    {
+      "id": 1,
+      "seal_code": "FS-001",
+      "run_id": 1,
+      "blank_id": 1,
+      "measured_rd": 218.5,
+      "density_grade": "中档",
+      "sealed": 1,
+      "sealed_at": "2024-08-03T18:05:00Z",
+      "operator": "corker",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "seal_code": "FS-003",
+      "run_id": 2,
+      "blank_id": 3,
+      "measured_rd": 255.0,
+      "density_grade": "中档",
+      "sealed": 1,
+      "sealed_at": "2024-11-06T20:10:00Z",
+      "operator": "corker",
+      "note": ""
+    }
+  ],
+  "aperture_picks": [
+    {
+      "id": 1,
+      "pick_code": "AP-001",
+      "blank_id": 1,
+      "mode": "正式",
+      "target_mm": 24.0,
+      "measured_mm": 24.05,
+      "ovality_pct": 0.4,
+      "grade": "特级",
+      "sealed_density": 218.5,
+      "operator": "corker",
+      "created_at": "2024-08-04T09:00:00Z"
+    }
+  ],
+  "steam_batches": [
+    {
+      "id": 1,
+      "batch_code": "ST-001",
+      "blank_id": 1,
+      "pick_id": 1,
+      "minutes": 45,
+      "temp_c": 102.0,
+      "grade": "合格",
+      "closed": 1,
+      "closed_at": "2024-08-05T11:00:00Z",
+      "operator": "corker",
+      "note": ""
+    }
+  ],
+  "finish_stacks": [
+    {
+      "id": 1,
+      "stack_code": "SK-001",
+      "blank_id": 1,
+      "steam_batch_id": 1,
+      "bay_code": "北垛-03",
+      "grain_total": 4800,
+      "grain_remain": 4300,
+      "status": "在垛",
+      "created_at": "2024-08-05T14:00:00Z"
+    }
+  ],
+  "ship_orders": [
+    {
+      "id": 1,
+      "order_code": "SH-001",
+      "stack_id": 1,
+      "grains_out": 500,
+      "customer": "精品酒窖C001",
+      "status": "已扣垛",
+      "created_at": "2024-08-10T16:00:00Z",
+      "operator": "corker"
+    }
+  ]
+}

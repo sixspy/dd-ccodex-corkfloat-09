@@ -1,0 +1,66 @@
+* { box-sizing:border-box;margin:0;padding:0; }
+body { font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:#e8dcc8;color:#2a3b32;min-height:100vh; }
+.shell { display:flex;min-height:100vh; }
+.rail-left { width:220px;background:linear-gradient(175deg,#1f6b5c 0%,#2d8a72 55%,#1a5248 100%);color:#f4efe6;padding:1.2rem 1rem;display:flex;flex-direction:column;gap:1rem;box-shadow:4px 0 18px rgba(20,60,50,.18); }
+.rail-left h1 { font-size:1.05rem;font-weight:600;line-height:1.4;letter-spacing:.02em; }
+.rail-left .sub { font-size:.78rem;opacity:.88; }
+.nav-btn { text-align:left;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.12);color:inherit;padding:.55rem .75rem;border-radius:8px;cursor:pointer;font-size:.92rem; }
+.nav-btn.active { background:#f0e6d2;color:#1a5248;border-color:#f0e6d2;font-weight:600; }
+.main-pane { flex:1;background:#f7f0e4;padding:1.25rem 1.5rem 2rem;overflow:auto; }
+.panel { background:#fff9f0;border:1px solid #d9cdb8;border-radius:12px;padding:1rem 1.15rem;margin-bottom:1rem;box-shadow:0 2px 8px rgba(80,60,30,.06); }
+.panel h2 { font-size:1.05rem;color:#1f6b5c;margin-bottom:.65rem; }
+.cols-2 { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+.stat { display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed #e0d4c0;font-size:.9rem; }
+table.data { width:100%;border-collapse:collapse;font-size:.86rem; }
+table.data th { text-align:left;background:#e4f2ed;color:#1a5248;padding:.45rem; }
+table.data td { padding:.4rem .45rem;border-bottom:1px solid #eee3d0; }
+.badge { display:inline-block;padding:.12rem .45rem;border-radius:6px;font-size:.75rem;background:#d4ebe4;color:#1a5248; }
+.login-wrap { max-width:360px;margin:4rem auto;padding:2rem;background:#fff9f0;border-radius:14px;border:1px solid #d9cdb8; }
+.login-wrap input { width:100%;margin:.35rem 0;padding:.5rem;border:1px solid #c9bda8;border-radius:6px; }
+.btn { background:#1f6b5c;color:#fff;border:none;padding:.5rem 1rem;border-radius:8px;cursor:pointer; }
+.btn.ghost { background:transparent;color:#1f6b5c;border:1px solid #1f6b5c; }
+.btn:disabled { opacity:.45;cursor:not-allowed; }
+.err { color:#a33;font-size:.85rem;margin-top:.4rem; }
+.form-row { margin-bottom:.55rem; }
+.form-row label { display:block;font-size:.82rem;color:#4a5c52;margin-bottom:.2rem; }
+.timeline li { list-style:none;padding:.3rem 0;font-size:.85rem;border-left:3px solid #2d8a72;padding-left:.6rem;margin:.25rem 0; }
+.tone-0 { border-left-color: hsl(150, 38%, 38%); }
+.tone-1 { border-left-color: hsl(153, 38%, 42%); }
+.tone-2 { border-left-color: hsl(156, 38%, 46%); }
+.tone-3 { border-left-color: hsl(159, 38%, 50%); }
+.tone-4 { border-left-color: hsl(162, 38%, 54%); }
+.tone-5 { border-left-color: hsl(165, 38%, 38%); }
+.tone-6 { border-left-color: hsl(168, 38%, 42%); }
+.tone-7 { border-left-color: hsl(171, 38%, 46%); }
+.tone-8 { border-left-color: hsl(174, 38%, 50%); }
+.tone-9 { border-left-color: hsl(177, 38%, 54%); }
+.tone-10 { border-left-color: hsl(180, 38%, 38%); }
+.tone-11 { border-left-color: hsl(183, 38%, 42%); }
+.tone-12 { border-left-color: hsl(186, 38%, 46%); }
+.tone-13 { border-left-color: hsl(189, 38%, 50%); }
+.tone-14 { border-left-color: hsl(192, 38%, 54%); }
+.tone-15 { border-left-color: hsl(195, 38%, 38%); }
+.tone-16 { border-left-color: hsl(198, 38%, 42%); }
+.tone-17 { border-left-color: hsl(201, 38%, 46%); }
+.tone-18 { border-left-color: hsl(204, 38%, 50%); }
+.tone-19 { border-left-color: hsl(207, 38%, 54%); }
+.tone-20 { border-left-color: hsl(210, 38%, 38%); }
+.tone-21 { border-left-color: hsl(213, 38%, 42%); }
+.tone-22 { border-left-color: hsl(216, 38%, 46%); }
+.tone-23 { border-left-color: hsl(219, 38%, 50%); }
+.tone-24 { border-left-color: hsl(222, 38%, 54%); }
+.tone-25 { border-left-color: hsl(225, 38%, 38%); }
+.tone-26 { border-left-color: hsl(228, 38%, 42%); }
+.tone-27 { border-left-color: hsl(231, 38%, 46%); }
+.tone-28 { border-left-color: hsl(234, 38%, 50%); }
+.tone-29 { border-left-color: hsl(237, 38%, 54%); }
+.tone-30 { border-left-color: hsl(240, 38%, 38%); }
+.tone-31 { border-left-color: hsl(243, 38%, 42%); }
+.tone-32 { border-left-color: hsl(246, 38%, 46%); }
+.tone-33 { border-left-color: hsl(249, 38%, 50%); }
+.tone-34 { border-left-color: hsl(252, 38%, 54%); }
+.tone-35 { border-left-color: hsl(255, 38%, 38%); }
+.tone-36 { border-left-color: hsl(258, 38%, 42%); }
+.tone-37 { border-left-color: hsl(261, 38%, 46%); }
+.tone-38 { border-left-color: hsl(264, 38%, 50%); }
+.tone-39 { border-left-color: hsl(267, 38%, 54%); }

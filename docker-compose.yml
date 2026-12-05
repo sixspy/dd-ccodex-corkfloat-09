@@ -1,0 +1,9 @@
+services:
+  corkfloat:
+    build: .
+    ports:
+      - "13519:13540"
+    volumes:
+      - ./data:/data
+    environment:
+      CORKFLOAT_DB: /data/corkfloat.db
